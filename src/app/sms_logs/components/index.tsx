@@ -24,6 +24,7 @@ export interface SmsLog {
 
 // WeSend SDK-ийн Balance, Pricing төрлөөс хэрэгтэй хэсэг
 export interface SmsInfo {
+  provider?: string;
   balance: {
     balance: number;
     next_expiry: { credits: number; expires_at: string } | null;
@@ -87,6 +88,8 @@ const columns: ColumnDef<SmsLog>[] = [
 ];
 
 const SmsInfoCards = ({ info }: { info: SmsInfo | null }) => {
+  // Skytel кредит/үнийн мэдээлэл өгдөггүй
+  if (info?.provider === "skytel") return null;
   if (!info?.balance || !info?.pricing) {
     return (
       <div className="bg-white rounded-xl shadow-light border-light p-5 mb-4 text-sm text-red-500">

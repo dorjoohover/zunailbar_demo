@@ -1,5 +1,5 @@
 # --- Deps ---
-FROM node:20-alpine AS deps
+FROM public.ecr.aws/docker/library/node:20-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 # --legacy-peer-deps: package.json-д react ^18.0.0 гэж заасан ч next@16-д
@@ -9,7 +9,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --legacy-peer-deps
 
 # --- Build ---
-FROM node:20-alpine AS build
+FROM public.ecr.aws/docker/library/node:20-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -19,7 +19,7 @@ ENV API=${API}
 RUN npm run build
 
 # --- Runtime (Next.js standalone) ---
-FROM node:20-alpine AS runtime
+FROM public.ecr.aws/docker/library/node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
